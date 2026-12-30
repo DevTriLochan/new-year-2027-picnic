@@ -2052,3 +2052,17 @@ button {
   background: rgba(245, 196, 94, 0.14);
   border: 1px solid rgba(245, 196, 94, 0.55);
 }
+
+.tap-sparkle {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  color: #ffd76a;
+  text-shadow: 0 0 8px rgba(255, 190, 60, 0.95), 0 0 18px rgba(255, 140, 40, 0.7);
+  transform: translate(-50%, -50%);
+  animation: tap-sparkle-fly 0.72s ease-out forwards;
+}
+@keyframes tap-sparkle-fly {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(120deg); }
+}

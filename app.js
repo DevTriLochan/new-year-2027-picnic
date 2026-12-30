@@ -172,6 +172,72 @@ function playRocketPatakha() {
 /* Sound is ON by default. Browsers block audio before the first tap, so we
    try on load, and if blocked, the very first touch anywhere starts the
    rocket patakha automatically. */
+
+/* Tap sparkle music + firecracker pops, with a visual sparkle burst */
+function playTapSparkle() {
+  if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+  const now = audioCtx.currentTime;
+  const master = audioCtx.createGain();
+  master.gain.value = 0.9;
+  master.connect(audioCtx.destination);
+  // sparkle arpeggio
+  [1318.5, 1568, 2093, 2637].forEach((freq, i) => {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.value = freq * (0.98 + Math.random() * 0.04);
+    const t = now + i * 0.055;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + 0.4);
+  });
+  // firecracker pops
+  for (let i = 0; i < 7; i++) {
+    const t = now + 0.03 + Math.random() * 0.38;
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer(0.06);
+    const f = audioCtx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = 1600 + Math.random() * 3000;
+    f.Q.value = 1.6;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.16 + Math.random() * 0.14, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(t); src.stop(t + 0.07);
+  }
+}
+function spawnTapSparkles(x, y) {
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('span');
+    el.className = 'tap-sparkle';
+    el.textContent = ['✦', '✧', '★', '•'][i % 4];
+    const ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
+    const dist = 34 + Math.random() * 46;
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    el.style.setProperty('--dy', Math.sin(ang) * dist - 18 + 'px');
+    el.style.fontSize = 10 + Math.random() * 12 + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 760);
+  }
+}
+let lastTapSparkle = 0;
+window.addEventListener('pointerdown', (e) => {
+  if (e.target && e.target.closest && e.target.closest('#sound-toggle')) return;
+  const t = Date.now();
+  if (t - lastTapSparkle < 140) return;
+  lastTapSparkle = t;
+  spawnTapSparkles(e.clientX, e.clientY);
+  if (soundEnabled) {
+    ensureAudio();
+    if (audioCtx) audioCtx.resume().then(() => playTapSparkle()).catch(() => {});
+  }
+}, { passive: true });
+
 let rocketPlayed = false;
 function tryRocketOnOpen() {
   if (rocketPlayed || !soundEnabled) return;
