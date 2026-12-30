@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0b2e" />
+  <title>नव वर्ष 2027 • पिकनिक एवं पार्टी आमंत्रण</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff0aa'/%3E%3Cstop offset='1' stop-color='%23e59a2d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%231e0a34'/%3E%3Cpath d='M32 8l6.2 17.8L56 32l-17.8 6.2L32 56l-6.2-17.8L8 32l17.8-6.2z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <meta name="description" content="Happy New Year 2027! आप सभी नव वर्ष पिकनिक एवं पार्टी में सादर आमंत्रित हैं। लज़ीज़ दावत, संगीत, मस्ती और खुशी-खुशी सहयोग के लिए स्कैन करें।" />
+  <link rel="preload" href="./assets/fonts/playfair-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/noto-sans-devanagari-devanagari-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/bg-mandala.jpg" as="image" />
+  <link rel="preload" href="./assets/rosette-mandala.jpg" as="image" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fullscreen Fixed Background Layers -->
+  <div class="bg-artwork" aria-hidden="true"></div>
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Compact Floating Header Controls -->
+  <header class="topbar" id="topbar">
+    <a href="#hero" class="topbar__brand" id="nav-top-btn" aria-label="शीर्ष पर जाएँ">
+      <span class="topbar__spark" aria-hidden="true">✦</span>
+      <span>2027</span>
+    </a>
+    <nav class="topbar__actions" aria-label="त्वरित विकल्प">
+      <a href="#venue" class="topbar__pill" id="nav-venue-btn">स्थान</a>
+      <a href="#menu" class="topbar__pill" id="nav-menu-btn">मेनू</a>
+      <a href="#sahyog" class="topbar__pill topbar__pill--gold" id="nav-qr-btn">QR</a>
+      <button type="button" class="topbar__icon-btn" id="sound-toggle" aria-label="ध्वनि चालू या बंद करें" aria-pressed="false" title="ध्वनि">
+        <svg id="sound-icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="22" y1="9" x2="16" y2="15"></line>
+          <line x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+        <svg id="sound-icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Mobile-First Scrollable Invitation -->
+  <main class="invite-shell" id="invite-shell">
+
+    <!-- Section 1: Hero Opening -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero-badge" id="hero-badge">
+          <span class="sparkle-glyph" aria-hidden="true">✨</span>
+          <span>नव वर्ष 2027 • पिकनिक एवं पार्टी आमंत्रण</span>
+          <span class="sparkle-glyph" aria-hidden="true">✨</span>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__script">Happy New Year</span>
+          <span class="hero__year-wrap">
+            <span class="hero__year" data-text="2027">2027</span>
+          </span>
+        </h1>
+
+        <p class="hero__tagline" id="hero-tagline">
+          <span aria-hidden="true">🎉</span>
+          <span>नया साल, नई खुशियाँ और अपनों का साथ!</span>
+          <span aria-hidden="true">🎉</span>
+        </p>
+
+        <div class="hero__ornament" id="hero-ornament" aria-hidden="true">
+          <span class="orn-line"></span>
+          <svg class="orn-lotus" viewBox="0 0 48 24" width="44" height="22" fill="none">
+            <path d="M24 2C20 8 18 14 24 20C30 14 28 8 24 2Z" fill="url(#goldFill)" opacity="0.95"/>
+            <path d="M24 20C18 19 13 14 11 8C16 9 21 13 24 20Z" fill="url(#roseFill)" opacity="0.9"/>
+            <path d="M24 20C30 19 35 14 37 8C32 9 27 13 24 20Z" fill="url(#roseFill)" opacity="0.9"/>
+            <path d="M24 20C15 21 7 18 3 13C9 12 17 15 24 20Z" fill="url(#tealFill)" opacity="0.8"/>
+            <path d="M24 20C33 21 41 18 45 13C39 12 31 15 24 20Z" fill="url(#tealFill)" opacity="0.8"/>
+            <defs>
+              <linearGradient id="goldFill" x1="24" y1="2" x2="24" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff0a8"/>
+                <stop offset="1" stop-color="#e59a2d"/>
+              </linearGradient>
+              <linearGradient id="roseFill" x1="12" y1="8" x2="24" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff8ec7"/>
+                <stop offset="1" stop-color="#b22e83"/>
+              </linearGradient>
+              <linearGradient id="tealFill" x1="4" y1="13" x2="24" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#61e8ff"/>
+                <stop offset="1" stop-color="#1d7d98"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="orn-line"></span>
+        </div>
+
+        <a href="#venue" class="hero-venue-pill" id="hero-venue-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Aam Bagwani, Argamo</span>
+        </a>
+
+        <p class="hero__hint-tap" id="hero-hint-tap">स्क्रीन पर टैप करें और आतिशबाज़ी देखें</p>
+
+        <div class="hero__scroll-wrap">
+          <a href="#message" class="scroll-cue" id="scroll-cue-btn">
+            <span>आमंत्रण खोलें</span>
+            <span class="scroll-cue__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Pyaar Bhara Sandesh -->
+    <section class="section" id="message" aria-labelledby="message-heading">
+      <div class="festive-card message-card" data-reveal-card>
+        <span class="corner-flourish corner-flourish--tl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--tr" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--bl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--br" aria-hidden="true"></span>
+
+        <div class="card-kicker" id="message-heading">
+          <span class="diamond" aria-hidden="true">✦</span>
+          <span>प्यार भरा संदेश</span>
+          <span class="diamond" aria-hidden="true">✦</span>
+        </div>
+
+        <blockquote class="shayari">
+          <p class="shayari__line">पुराने साल को कहें अलविदा, नए साल का करें स्वागत यार,</p>
+          <p class="shayari__line">हँसी, मस्ती और ज़ायके के संग, सजेगा खुशियों का त्यौहार!</p>
+          <p class="shayari__line shayari__line--gold">थोड़ा-थोड़ा प्यार भरा सहयोग, और ढेर सारी अपनी मुस्कान,</p>
+          <p class="shayari__line">आइए मिलकर मनाएँ नव वर्ष, यही है हमारी असली पहचान!</p>
+        </blockquote>
+
+        <div class="card-divider" aria-hidden="true">
+          <span></span>
+          <span class="card-divider__dot">❖</span>
+          <span></span>
+        </div>
+
+        <p class="invite-copy">
+          <strong>आप सभी सादर आमंत्रित हैं!</strong> <span aria-hidden="true">❤️</span>
+          आइए, लज़ीज़ खाने, भरपूर मस्ती और अपनों की मुस्कान के साथ नए साल का ज़ोरदार स्वागत करें।
+          <span class="highlight-gold">खुशी-खुशी अपना प्यार भरा सहयोग</span>
+          भेजकर इस पिकनिक को और भी यादगार बनाएँ! <span aria-hidden="true">🥳</span>
+        </p>
+
+        <div class="message-meta">
+          <span>🎶 भरपूर मस्ती</span>
+          <span class="sep" aria-hidden="true">•</span>
+          <span>संगीत</span>
+          <span class="sep" aria-hidden="true">•</span>
+          <span>यादगार पल ✨</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2.5: Picnic Venue & Mauj-Masti -->
+    <section class="section" id="venue" aria-labelledby="venue-heading">
+      <div class="festive-card venue-card" data-reveal-card>
+        <!-- Animated Fairy-Light Bunting -->
+        <div class="fairy-lights" aria-hidden="true">
+          <svg viewBox="0 0 380 34" width="100%" height="30" preserveAspectRatio="none" fill="none">
+            <path d="M0 4 Q95 28 190 8 Q285 28 380 4" stroke="rgba(245,196,94,0.58)" stroke-width="1.4" />
+            <circle class="bulb bulb--gold" cx="34" cy="12" r="4.5" fill="#ffe17d" />
+            <circle class="bulb bulb--rose" cx="76" cy="17" r="4.5" fill="#ff74bd" />
+            <circle class="bulb bulb--teal" cx="118" cy="15" r="4.5" fill="#46e8ff" />
+            <circle class="bulb bulb--gold" cx="160" cy="10" r="4.5" fill="#ffe17d" />
+            <circle class="bulb bulb--rose" cx="218" cy="12" r="4.5" fill="#ff74bd" />
+            <circle class="bulb bulb--teal" cx="262" cy="17" r="4.5" fill="#46e8ff" />
+            <circle class="bulb bulb--gold" cx="304" cy="16" r="4.5" fill="#ffe17d" />
+            <circle class="bulb bulb--rose" cx="346" cy="10" r="4.5" fill="#ff74bd" />
+          </svg>
+        </div>
+
+        <div class="card-kicker" id="venue-heading">
+          <span class="diamond" aria-hidden="true">✦</span>
+          <span>पिकनिक स्पॉट • मौज-मस्ती</span>
+          <span class="diamond" aria-hidden="true">✦</span>
+        </div>
+
+        <div class="venue-banner">
+          <img
+            src="./assets/picnic-banner.jpg"
+            alt="Aam Bagwani, Argamo twilight mango orchard picnic setup with fairy lights and music"
+            class="venue-banner__img"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="venue-banner__overlay" aria-hidden="true"></div>
+          <span class="venue-banner__tag">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>खुली हवा • यारों की महफ़िल</span>
+          </span>
+        </div>
+
+        <div class="venue-info">
+          <h2 class="venue-name">Aam Bagwani, Argamo</h2>
+          <p class="venue-sub">आम बगवानी, अरगामो<br />ठंडी छाँव, संगीत और भरपूर मौज-मस्ती!&nbsp;🎉</p>
+        </div>
+
+        <div class="masti-grid" role="list" aria-label="पिकनिक मौज-मस्ती झलकियाँ">
+          <div class="masti-tile" role="listitem">
+            <span class="masti-tile__icon masti-tile__icon--music" aria-hidden="true">🎶</span>
+            <p class="masti-tile__title">डीजे &amp; संगीत</p>
+            <p class="masti-tile__desc">झूम के नाचो</p>
+          </div>
+          <div class="masti-tile" role="listitem">
+            <span class="masti-tile__icon masti-tile__icon--games" aria-hidden="true">🎯</span>
+            <p class="masti-tile__title">मस्त गेम्स</p>
+            <p class="masti-tile__desc">हँसी-ठिठोली &amp; यारी</p>
+          </div>
+          <div class="masti-tile" role="listitem">
+            <span class="masti-tile__icon masti-tile__icon--feast" aria-hidden="true">🍛</span>
+            <p class="masti-tile__title">गरमा-गरम दावत</p>
+            <p class="masti-tile__desc">खुले आसमान तले</p>
+          </div>
+          <div class="masti-tile" role="listitem">
+            <span class="masti-tile__icon masti-tile__icon--photo" aria-hidden="true">📸</span>
+            <p class="masti-tile__title">यादगार सेल्फी</p>
+            <p class="masti-tile__desc">नए साल का जश्न</p>
+          </div>
+        </div>
+
+        <div class="venue-actions">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Aam+Bagwani+Argamo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-btn action-btn--gold"
+            id="venue-maps-btn"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span>Maps पर रास्ता देखें</span>
+          </a>
+          <a href="#menu" class="action-btn action-btn--glass" id="venue-menu-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+              <line x1="6" y1="1" x2="6" y2="4"></line>
+              <line x1="10" y1="1" x2="10" y2="4"></line>
+              <line x1="14" y1="1" x2="14" y2="4"></line>
+            </svg>
+            <span>मेनू देखें</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Picnic Menu -->
+    <section class="section" id="menu" aria-labelledby="menu-heading">
+      <div class="festive-card menu-card" data-reveal-card>
+        <span class="corner-flourish corner-flourish--tl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--tr" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--bl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-flourish--br" aria-hidden="true"></span>
+
+        <div class="card-kicker">
+          <span class="diamond" aria-hidden="true">✦</span>
+          <span>दावत का खास इंतज़ाम</span>
+          <span class="diamond" aria-hidden="true">✦</span>
+        </div>
+
+        <h2 class="menu-title" id="menu-heading">
+          <span class="menu-star" aria-hidden="true">★</span>
+          <span>PICNIC MENU</span>
+          <span class="menu-star" aria-hidden="true">★</span>
+        </h2>
+
+        <!-- Interactive Menu Filter -->
+        <div class="menu-filters" role="tablist" aria-label="मेनू फ़िल्टर">
+          <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="all" id="filter-all">सभी (6)</button>
+          <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="nonveg" id="filter-nonveg">
+            <span class="diet-dot diet-dot--nonveg" aria-hidden="true"></span>
+            <span>Non-Veg</span>
+          </button>
+          <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="veg" id="filter-veg">
+            <span class="diet-dot diet-dot--veg" aria-hidden="true"></span>
+            <span>Veg</span>
+          </button>
+        </div>
+
+        <!-- Non-Veg Dishes -->
+        <ul class="dish-list" id="dish-list-nonveg">
+          <li class="dish-item" data-category="nonveg" tabindex="0">
+            <div class="dish-icon dish-icon--biryani" aria-hidden="true">🍛</div>
+            <div class="dish-info">
+              <h3 class="dish-name">Dumdaar Chicken Biryani</h3>
+              <p class="dish-desc">शाही खुशबू और दमदार स्वाद</p>
+            </div>
+            <span class="diet-mark diet-mark--nonveg" title="Non-Veg" aria-label="नॉन-वेज"><span></span></span>
+          </li>
+
+          <li class="dish-item" data-category="nonveg" tabindex="0">
+            <div class="dish-icon dish-icon--chilli" aria-hidden="true">🌶️</div>
+            <div class="dish-info">
+              <h3 class="dish-name">Chatpata Chicken Chilli</h3>
+              <p class="dish-desc">तीखा, चटपटा और मज़ेदार</p>
+            </div>
+            <span class="diet-mark diet-mark--nonveg" title="Non-Veg" aria-label="नॉन-वेज"><span></span></span>
+          </li>
+
+          <li class="dish-item" data-category="nonveg" tabindex="0">
+            <div class="dish-icon dish-icon--momos" aria-hidden="true">🥟</div>
+            <div class="dish-info">
+              <h3 class="dish-name">Garma-garam Chicken Momos</h3>
+              <p class="dish-desc">गर्मा-गरम और लाज़वाब</p>
+            </div>
+            <span class="diet-mark diet-mark--nonveg" title="Non-Veg" aria-label="नॉन-वेज"><span></span></span>
+          </li>
+
+          <li class="dish-item" data-category="nonveg" tabindex="0">
+            <div class="dish-icon dish-icon--kabab" aria-hidden="true">🍢</div>
+            <div class="dish-info">
+              <h3 class="dish-name">Seekh Kabab</h3>
+              <p class="dish-desc">स्मोकी, जूसी और लाज़वाब</p>
+            </div>
+            <span class="diet-mark diet-mark--nonveg" title="Non-Veg" aria-label="नॉन-वेज"><span></span></span>
+          </li>
+        </ul>
+
+        <!-- Veg Divider -->
+        <div class="veg-divider" id="veg-divider">
+          <span class="veg-divider__line" aria-hidden="true"></span>
+          <span class="veg-divider__label">VEG SPECIAL</span>
+          <span class="veg-divider__line" aria-hidden="true"></span>
+        </div>
+
+        <!-- Veg Dishes -->
+        <ul class="dish-list" id="dish-list-veg">
+          <li class="dish-item dish-item--veg" data-category="veg" tabindex="0">
+            <div class="dish-icon dish-icon--veg" aria-hidden="true">🍲</div>
+            <div class="dish-info">
+              <h3 class="dish-name">Veg Biryani</h3>
+              <p class="dish-desc">सुगंधित और स्वादिष्ट</p>
+            </div>
+            <span class="diet-mark diet-mark--veg" title="Veg" aria-label="वेज"><span></span></span>
+          </li>
+
+          <li class="dish-item dish-item--veg" data-category="veg" tabindex="0">
+            <div class="dish-icon dish-icon--vegmomo" aria-hidden="true">🥟</div>
+            <div class="dish-info">
+              <h3 class="dish-name">Veg Momos</h3>
+              <p class="dish-desc">गर्मा-गरम और लज़ीज़</p>
+            </div>
+            <span class="diet-mark diet-mark--veg" title="Veg" aria-label="वेज"><span></span></span>
+          </li>
+        </ul>
+
+        <div class="menu-footer-pill">
+          <p class="menu-footer-pill__top">🎶 भरपूर मस्ती • संगीत • यादगार पल ✨</p>
+          <p class="menu-footer-pill__sub">अपनी मुस्कान के साथ ज़रूर पधारें 💖</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Scan & Pay / Sahyog QR -->
+    <section class="section" id="sahyog" aria-labelledby="sahyog-heading">
+      <div class="pay-intro">
+        <div class="upi-top-pill">
+          <span class="pe-circle" aria-hidden="true">पे</span>
+          <span>Scan &amp; Pay • All UPI Apps</span>
+        </div>
+        <p class="accepted-kicker">✦ ACCEPTED EVERYWHERE ✦</p>
+      </div>
+
+      <div class="qr-glow-shell" id="qr-tilt-card">
+        <div class="qr-white-card">
+          <div class="sahyog-pill" id="sahyog-heading">
+            <span aria-hidden="true">💖</span>
+            <span>खुशी-खुशी सहयोग</span>
+            <span aria-hidden="true">✨</span>
+          </div>
+          <p class="sahyog-sub">स्वेच्छा से स्कैन कर प्यार भरा सहयोग दें</p>
+
+          <button type="button" class="qr-frame-btn" id="open-qr-modal" aria-label="QR कोड बड़ा करके देखें">
+            <img
+              src="./assets/upi-qr.png"
+              alt="TRILOCHAN CHOUDHARY PhonePe UPI QR Code (triboi@ibl)"
+              class="qr-image"
+              width="419"
+              height="419"
+              decoding="async"
+            />
+            <span class="qr-zoom-hint">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              <span>बड़ा QR देखें</span>
+            </span>
+          </button>
+
+          <p class="payee-name">TRILOCHAN CHOUDHARY</p>
+
+          <button type="button" class="upi-id-pill" id="copy-upi-btn" aria-label="UPI ID triboi@ibl कॉपी करें">
+            <span class="upi-id-label">UPI ID:</span>
+            <strong class="upi-id-value" id="upi-id-text">triboi@ibl</strong>
+            <span class="copy-badge" id="copy-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="upi-apps" aria-label="समर्थित UPI ऐप्स">
+            <span class="app-chip app-chip--phonepe">PhonePe</span>
+            <span class="app-chip app-chip--gpay">GPay</span>
+            <span class="app-chip app-chip--paytm">Paytm</span>
+            <span class="app-chip app-chip--bhim">BHIM UPI</span>
+          </div>
+
+          <div class="amount-picker" aria-label="सहयोग राशि चुनें">
+            <p class="amount-picker__label">स्वेच्छा से सहयोग राशि चुनें</p>
+            <div class="amount-chips" role="radiogroup" aria-label="सहयोग राशि">
+              <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="300" id="amt-300">
+                <span class="amount-chip__val">₹300</span>
+                <span class="amount-chip__tag">प्यार भरा</span>
+              </button>
+              <button type="button" class="amount-chip" role="radio" aria-checked="false" data-amount="400" id="amt-400">
+                <span class="amount-chip__val">₹400</span>
+                <span class="amount-chip__tag">खास साथ</span>
+              </button>
+              <button type="button" class="amount-chip is-selected" role="radio" aria-checked="true" data-amount="500" id="amt-500">
+                <span class="amount-chip__crown" aria-hidden="true">★ खास</span>
+                <span class="amount-chip__val">₹500</span>
+                <span class="amount-chip__tag">सुपर सहयोग</span>
+              </button>
+            </div>
+          </div>
+
+          <a
+            href="upi://pay?pa=triboi@ibl&pn=TRILOCHAN%20CHOUDHARY&am=500.00&cu=INR&tn=Sahyog"
+            class="upi-pay-cta"
+            id="upi-pay-link"
+          >
+            <span id="upi-pay-label">₹500 सहयोग भेजें (UPI)</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <button type="button" class="confirm-paid-btn" id="confirm-paid-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="confirm-paid-label">मैंने ₹500 सहयोग कर दिया! 🙏</span>
+          </button>
+
+          <p class="upi-honest-note">UPI ऐप में पेमेंट करने के बाद इस पेज पर लौटें — आपका धन्यवाद कार्ड खुल जाएगा ✨</p>
+
+          <div class="paid-confirmed-badge" id="paid-confirmed-badge" hidden>
+            <span id="paid-confirmed-text">🙏 धन्यवाद! ₹500 के सहयोग के लिए दिल से शुक्रिया</span>
+            <button type="button" class="paid-reopen-link" id="reopen-thanks-btn">धन्यवाद कार्ड देखें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sahyog-bottom-banner">
+        <p class="sahyog-bottom-banner__title">✨ खुशी-खुशी करें प्यार भरा सहयोग ✨</p>
+        <p class="sahyog-bottom-banner__sub">मुस्कुराते हुए स्कैन करें और जश्न में शामिल हों 💖</p>
+      </div>
+    </section>
+
+    <!-- Section 5: Finale & Wishes -->
+    <section class="section section--finale" id="wishes" aria-labelledby="wishes-heading">
+      <div class="festive-card finale-card" data-reveal-card>
+        <p class="finale-invite" id="wishes-heading">
+          🙏&nbsp;आइएगा ज़रूर, आपके इंतज़ार में<br />
+          पलकें बिछाई&nbsp;हैं!&nbsp;🙏
+        </p>
+        <p class="finale-wish">
+          <span class="nowrap-phrase">✨&nbsp;आप सभी को नव वर्ष 2027 की</span>
+          <span class="nowrap-phrase">हार्दिक शुभकामनाएँ&nbsp;✨</span>
+        </p>
+
+        <div class="finale-actions">
+          <button type="button" class="action-btn action-btn--gold" id="celebrate-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.4L19 10.2l-5.1 1.8L12 17.4l-1.9-5.4L5 10.2l5.1-1.8L12 3z"></path>
+              <path d="M19 17l.7 2 .3.3 2 .7-2 .7-.3.3-.7 2-.7-2-.3-.3-2-.7 2-.7.3-.3.7-2z"></path>
+            </svg>
+            <span>आतिशबाज़ी चलाएँ</span>
+          </button>
+          <button type="button" class="action-btn action-btn--glass" id="share-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>आमंत्रण शेयर करें</span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <p>📍 Aam Bagwani, Argamo • ट्रिलोचन चौधरी • नव वर्ष 2027</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Fullscreen QR Modal for Easy Scanning -->
+  <div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" hidden>
+    <div class="qr-modal__backdrop" data-close-modal></div>
+    <div class="qr-modal__sheet">
+      <button type="button" class="qr-modal__close" id="close-qr-modal" aria-label="बंद करें">×</button>
+      <p class="qr-modal__title" id="qr-modal-title">Scan &amp; Pay • All UPI Apps</p>
+      <div class="qr-modal__img-wrap">
+        <img src="./assets/upi-qr.png" alt="TRILOCHAN CHOUDHARY UPI QR Code" class="qr-modal__img" width="419" height="419" />
+      </div>
+      <p class="payee-name payee-name--modal">TRILOCHAN CHOUDHARY</p>
+      <p class="qr-modal__upi">UPI ID: <strong>triboi@ibl</strong></p>
+      <div class="qr-modal__actions">
+        <button type="button" class="action-btn action-btn--gold" id="modal-copy-btn">UPI ID कॉपी करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dhanywaad / Thank-You Celebration Modal -->
+  <div class="thanks-modal" id="thanks-modal" role="dialog" aria-modal="true" aria-labelledby="thanks-modal-title" hidden>
+    <div class="thanks-modal__backdrop" data-close-thanks></div>
+    <div class="thanks-modal__sheet">
+      <button type="button" class="thanks-modal__close" id="close-thanks-modal" aria-label="बंद करें">×</button>
+
+      <div class="thanks-check-ring" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <p class="thanks-kicker">✦ बहुत-बहुत आभार ✦</p>
+      <h2 class="thanks-title" id="thanks-modal-title">दिल से धन्यवाद! 🙏</h2>
+      <p class="thanks-amount" id="thanks-amount-text">आपके ₹500 के प्यार भरे सहयोग के लिए शुक्रिया!</p>
+
+      <div class="thanks-venue-box">
+        <p class="thanks-venue-box__title">🎉 मिलते हैं Aam Bagwani, Argamo में!</p>
+        <p class="thanks-venue-box__sub">भरपूर मौज-मस्ती, संगीत और लज़ीज़ दावत आपका इंतज़ार कर रही है।</p>
+      </div>
+
+      <p class="thanks-note" id="thanks-status-note">अगर पेमेंट अभी पूरा नहीं हुआ हो, तो इस कार्ड को बंद करके दोबारा UPI बटन दबा सकते हैं।</p>
+
+      <label class="thanks-name-label" for="guest-name-input">अपना नाम लिखें (WhatsApp मैसेज के लिए — वैकल्पिक)</label>
+      <input
+        type="text"
+        id="guest-name-input"
+        class="thanks-name-input"
+        placeholder="जैसे: राहुल / प्रिया"
+        maxlength="40"
+        autocomplete="name"
+      />
+
+      <div class="thanks-actions">
+        <a
+          href="https://wa.me/?text="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="action-btn action-btn--gold thanks-wa-btn"
+          id="thanks-wa-btn"
+        >
+          <span>WhatsApp पर बताएँ</span>
+        </a>
+        <button type="button" class="action-btn action-btn--glass" id="thanks-done-btn">जश्न जारी रखें ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Local GSAP + ScrollTrigger -->
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <!-- App Logic with Local Three.js ESM -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
