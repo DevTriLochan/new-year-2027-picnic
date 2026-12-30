@@ -1,4 +1,6 @@
-import * as THREE from './vendor/three.module.js';
+// Three.js is loaded lazily after the invitation is visible (see
+// scheduleThreeScene below) so phones show content first, effects second.
+let THREE = null;
 
 const { gsap, ScrollTrigger } = window;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,14 +156,25 @@ const scrollState = {
 
 const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-function initThreeScene() {
-  if (!canvas) return;
+async function initThreeScene() {
+  if (!canvas || THREE) return;
+  // On data-saver / very slow connections, skip the heavy 3D layer entirely;
+  // the mandala background artwork still keeps the page festive.
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /^(slow-)?2g$/.test(conn.effectiveType || ''))) return;
+  try {
+    THREE = await import('./vendor/three.min.js');
+  } catch (err) {
+    console.warn('Three.js failed to load, falling back to static mandala artwork:', err);
+    return;
+  }
+  const isCompact = window.innerWidth < 640;
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: true,
+      antialias: !isCompact,
       powerPreference: 'high-performance',
     });
   } catch (err) {
@@ -169,8 +182,7 @@ function initThreeScene() {
     return;
   }
 
-  const isCompact = window.innerWidth < 640;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompact ? 1.75 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompact ? 1.25 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x000000, 0);
 
@@ -279,7 +291,7 @@ function initThreeScene() {
   ringGroup.add(ring2);
 
   // --- Sparkling Stardust & Bokeh Field ---
-  const starCount = isCompact ? 290 : 420;
+  const starCount = isCompact ? 180 : 420;
   const starPositions = new Float32Array(starCount * 3);
   const starColors = new Float32Array(starCount * 3);
   const starSpeeds = new Float32Array(starCount);
@@ -322,7 +334,7 @@ function initThreeScene() {
   scene.add(starField);
 
   // --- 3D Tumbling Confetti Ribbons ---
-  const confettiCount = isCompact ? 46 : 68;
+  const confettiCount = isCompact ? 30 : 68;
   const confettiGeo = new THREE.PlaneGeometry(0.18, 0.09);
   const confettiColors = ['#ffd966', '#ff54a7', '#2be2ff', '#ff9b42', '#e8a2ff', '#fff0b3'];
   const confettiItems = [];
@@ -479,7 +491,7 @@ function initThreeScene() {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 640 ? 1.75 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 640 ? 1.25 : 2));
   }
   window.addEventListener('resize', handleResize);
 
@@ -618,7 +630,20 @@ function initThreeScene() {
   requestAnimationFrame(animate);
 }
 
-initThreeScene();
+// Start the 3D layer only after the page has loaded and the phone is idle,
+// so the invitation text, menu and payment buttons appear first.
+function scheduleThreeScene() {
+  const start = () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => initThreeScene(), { timeout: 1500 });
+    } else {
+      setTimeout(initThreeScene, 600);
+    }
+  };
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+}
+scheduleThreeScene();
 
 /* =========================================================
    3. GSAP + ScrollTrigger Choreography

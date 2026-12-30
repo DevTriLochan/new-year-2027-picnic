@@ -10,7 +10,6 @@
   <link rel="preload" href="./assets/fonts/playfair-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./assets/fonts/noto-sans-devanagari-devanagari-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./assets/bg-mandala.jpg" as="image" />
-  <link rel="preload" href="./assets/rosette-mandala.jpg" as="image" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -395,6 +394,7 @@
               src="./assets/upi-qr.png"
               alt="TRILOCHAN CHOUDHARY PhonePe UPI QR Code (triboi@ibl)"
               class="qr-image"
+              loading="lazy"
               width="419"
               height="419"
               decoding="async"
@@ -529,7 +529,7 @@
       <button type="button" class="qr-modal__close" id="close-qr-modal" aria-label="बंद करें">×</button>
       <p class="qr-modal__title" id="qr-modal-title">Scan &amp; Pay • All UPI Apps</p>
       <div class="qr-modal__img-wrap">
-        <img src="./assets/upi-qr.png" alt="TRILOCHAN CHOUDHARY UPI QR Code" class="qr-modal__img" width="419" height="419" />
+        <img src="./assets/upi-qr.png" alt="TRILOCHAN CHOUDHARY UPI QR Code" class="qr-modal__img" width="419" height="419" loading="lazy" decoding="async" />
       </div>
       <p class="payee-name payee-name--modal">TRILOCHAN CHOUDHARY</p>
       <p class="qr-modal__upi">UPI ID: <strong>triboi@ibl</strong></p>
