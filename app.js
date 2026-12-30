@@ -6,7 +6,7 @@ const { gsap, ScrollTrigger } = window;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* =========================================================
-   1. Toast & Gentle Festive Audio Helper (Muted by Default)
+   1. Toast & Festive Audio Helper (Sound ON by Default)
    ========================================================= */
 const toastEl = document.getElementById('toast');
 let toastTimer = null;
@@ -19,7 +19,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2500);
 }
 
-let soundEnabled = false;
+let soundEnabled = true;
 let audioCtx = null;
 
 function ensureAudio() {
@@ -76,6 +76,123 @@ function playFireworkPop() {
   source.start(now);
 }
 
+
+/* Rocket patakha: rising seeti (whoosh) -> dhamaka (boom) -> chadchadahat (crackle).
+   Fully synthesized with WebAudio, so no audio file to download on phones. */
+function noiseBuffer(seconds) {
+  const bufferSize = Math.floor(audioCtx.sampleRate * seconds);
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+  return buffer;
+}
+
+function playRocketPatakha() {
+  if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return false;
+  const now = audioCtx.currentTime;
+  const master = audioCtx.createGain();
+  master.gain.value = 0.9;
+  const comp = audioCtx.createDynamicsCompressor();
+  master.connect(comp);
+  comp.connect(audioCtx.destination);
+
+  // 1) Seeti: rocket upar jaata hua — bandpass noise sweeping up
+  const whoosh = audioCtx.createBufferSource();
+  whoosh.buffer = noiseBuffer(1.1);
+  const whooshFilter = audioCtx.createBiquadFilter();
+  whooshFilter.type = 'bandpass';
+  whooshFilter.Q.value = 6;
+  whooshFilter.frequency.setValueAtTime(500, now);
+  whooshFilter.frequency.exponentialRampToValueAtTime(3200, now + 0.95);
+  const whooshGain = audioCtx.createGain();
+  whooshGain.gain.setValueAtTime(0.0001, now);
+  whooshGain.gain.exponentialRampToValueAtTime(0.16, now + 0.25);
+  whooshGain.gain.exponentialRampToValueAtTime(0.05, now + 0.95);
+  whooshGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+  whoosh.connect(whooshFilter); whooshFilter.connect(whooshGain); whooshGain.connect(master);
+  whoosh.start(now); whoosh.stop(now + 1.1);
+
+  // halki chadchadahat seeti ke saath
+  for (let i = 0; i < 14; i++) {
+    const t = now + 0.08 + Math.random() * 0.85;
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer(0.03);
+    const f = audioCtx.createBiquadFilter();
+    f.type = 'highpass'; f.frequency.value = 2500;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.05 + Math.random() * 0.05, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(t); src.stop(t + 0.04);
+  }
+
+  // 2) Dhamaka: upar phatne ki awaaz — low noise burst + sub thump
+  const boomAt = now + 1.0;
+  const boom = audioCtx.createBufferSource();
+  boom.buffer = noiseBuffer(0.7);
+  const boomFilter = audioCtx.createBiquadFilter();
+  boomFilter.type = 'lowpass';
+  boomFilter.frequency.setValueAtTime(3500, boomAt);
+  boomFilter.frequency.exponentialRampToValueAtTime(180, boomAt + 0.55);
+  const boomGain = audioCtx.createGain();
+  boomGain.gain.setValueAtTime(0.55, boomAt);
+  boomGain.gain.exponentialRampToValueAtTime(0.0001, boomAt + 0.65);
+  boom.connect(boomFilter); boomFilter.connect(boomGain); boomGain.connect(master);
+  boom.start(boomAt); boom.stop(boomAt + 0.7);
+
+  const thump = audioCtx.createOscillator();
+  thump.type = 'sine';
+  thump.frequency.setValueAtTime(130, boomAt);
+  thump.frequency.exponentialRampToValueAtTime(42, boomAt + 0.4);
+  const thumpGain = audioCtx.createGain();
+  thumpGain.gain.setValueAtTime(0.4, boomAt);
+  thumpGain.gain.exponentialRampToValueAtTime(0.0001, boomAt + 0.45);
+  thump.connect(thumpGain); thumpGain.connect(master);
+  thump.start(boomAt); thump.stop(boomAt + 0.5);
+
+  // 3) Chadchadahat: phatne ke baad girti chingaariyon ki awaaz
+  for (let i = 0; i < 46; i++) {
+    const t = boomAt + 0.05 + Math.random() * 1.5;
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer(0.04);
+    const f = audioCtx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = 1800 + Math.random() * 3200;
+    f.Q.value = 2.5;
+    const g = audioCtx.createGain();
+    const peak = 0.03 + Math.random() * 0.09 * Math.exp(-(t - boomAt) * 1.4);
+    g.gain.setValueAtTime(peak, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(t); src.stop(t + 0.05);
+  }
+  return true;
+}
+
+/* Sound is ON by default. Browsers block audio before the first tap, so we
+   try on load, and if blocked, the very first touch anywhere starts the
+   rocket patakha automatically. */
+let rocketPlayed = false;
+function tryRocketOnOpen() {
+  if (rocketPlayed || !soundEnabled) return;
+  ensureAudio();
+  if (audioCtx && audioCtx.state === 'running') {
+    rocketPlayed = playRocketPatakha();
+  }
+}
+window.addEventListener('load', () => setTimeout(tryRocketOnOpen, 350));
+['pointerdown', 'touchend', 'keydown'].forEach((evt) => {
+  window.addEventListener(evt, (e) => {
+    if (e.target && e.target.closest && e.target.closest('#sound-toggle')) return;
+    if (!rocketPlayed && soundEnabled) {
+      ensureAudio();
+      if (audioCtx) {
+        audioCtx.resume().then(() => { rocketPlayed = playRocketPatakha() || rocketPlayed; }).catch(() => {});
+      }
+    }
+  }, { passive: true });
+});
+
 const soundToggleBtn = document.getElementById('sound-toggle');
 const soundIconOff = document.getElementById('sound-icon-off');
 const soundIconOn = document.getElementById('sound-icon-on');
@@ -88,7 +205,7 @@ if (soundToggleBtn) {
     soundIconOn.toggleAttribute('hidden', !soundEnabled);
     if (soundEnabled) {
       ensureAudio();
-      playSparkleChime(523.25);
+      if (audioCtx) audioCtx.resume().then(() => playRocketPatakha()).catch(() => {});
       showToast('ध्वनि चालू हो गई ✨');
     } else {
       showToast('ध्वनि बंद हो गई');
@@ -1208,6 +1325,7 @@ updateSelectedAmount(500);
 // Firework Celebration Button
 document.getElementById('celebrate-btn')?.addEventListener('click', () => {
   ensureAudio();
+  if (audioCtx) audioCtx.resume().then(() => playRocketPatakha()).catch(() => {});
   sceneAPI.triggerGrandSalvo();
   showToast('नव वर्ष 2027 की हार्दिक शुभकामनाएँ! 🎆✨');
 });
