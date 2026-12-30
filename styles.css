@@ -2105,3 +2105,6 @@ button {
 
 .role-tag--low { bottom: 8px; }
 .role-tag--tl { top: 8px; left: 8px; bottom: auto; right: auto; }
+
+.topbar__title { font-size: 0.72rem; letter-spacing: 0.01em; line-height: 1.15; }
+@media (max-width: 380px) { .topbar__title { font-size: 0.64rem; } }
