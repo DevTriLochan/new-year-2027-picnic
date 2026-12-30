@@ -2102,3 +2102,6 @@ button {
   background: linear-gradient(135deg, #ffe796, #f0b23d);
   box-shadow: 0 4px 14px rgba(0,0,0,0.35);
 }
+
+.role-tag--low { bottom: 8px; }
+.role-tag--tl { top: 8px; left: 8px; bottom: auto; right: auto; }
