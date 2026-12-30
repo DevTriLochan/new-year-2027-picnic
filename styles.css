@@ -332,7 +332,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(env(safe-area-inset-top, 0px) + 74px) 2px 34px;
+  padding: calc(env(safe-area-inset-top, 0px) + 56px) 2px 16px;
   text-align: center;
 }
 
@@ -341,7 +341,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 7px;
 }
 
 .hero-badge {
@@ -372,7 +372,7 @@ button {
 }
 
 .hero__title {
-  margin-top: 8px;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -426,7 +426,7 @@ button {
 }
 
 .hero__tagline {
-  margin-top: 8px;
+  margin-top: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -439,7 +439,7 @@ button {
 }
 
 .hero__ornament {
-  margin-top: 6px;
+  margin-top: 0;
   width: min(82%, 300px);
   display: flex;
   align-items: center;
@@ -465,7 +465,7 @@ button {
 }
 
 .hero__scroll-wrap {
-  margin-top: 18px;
+  margin-top: 6px;
 }
 
 .scroll-cue {
@@ -2007,8 +2007,8 @@ button {
 /* Chief Guest — webpage khulte hi hero me dikhta hai */
 .chief-guest {
   position: relative;
-  margin: 18px auto 6px;
-  max-width: 340px;
+  margin: 2px auto 0;
+  max-width: 300px;
   border-radius: 22px;
   overflow: hidden;
   border: 2px solid rgba(245, 196, 94, 0.75);
@@ -2042,7 +2042,7 @@ button {
 .chief-guest figcaption small { color: rgba(255, 240, 214, 0.9); font-size: 0.82rem; }
 
 .hero-date-pill {
-  margin: 10px auto 0;
+  margin: 2px auto 0;
   display: inline-flex;
   padding: 7px 16px;
   border-radius: 999px;
