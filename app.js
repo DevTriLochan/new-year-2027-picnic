@@ -174,6 +174,7 @@ function playRocketPatakha() {
    rocket patakha automatically. */
 
 /* Tap sparkle music + firecracker pops, with a visual sparkle burst */
+let tapSoundTurn = 0;
 function playTapSparkle() {
   if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
   const now = audioCtx.currentTime;
@@ -183,24 +184,38 @@ function playTapSparkle() {
   lp.type = 'lowpass';
   lp.frequency.value = 5200;
   master.connect(lp); lp.connect(audioCtx.destination);
-  // soft halki sparkle ghanti-dhun
-  const base = [1046.5, 1318.5, 1568, 2093];
-  const notes = base.slice(0, 3 + Math.floor(Math.random() * 2));
-  notes.forEach((freq, i) => {
-    const t = now + i * 0.09;
+  function bell(freq, t, peak, dur, type) {
     [1, 2].forEach((mult, j) => {
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
-      o.type = 'sine';
+      o.type = type || 'sine';
       o.frequency.value = freq * mult;
-      const peak = j === 0 ? 0.07 : 0.018;
+      const p = j === 0 ? peak : peak * 0.25;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(peak, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+      g.gain.exponentialRampToValueAtTime(p, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       o.connect(g); g.connect(master);
-      o.start(t); o.stop(t + 0.9);
+      o.start(t); o.stop(t + dur + 0.05);
     });
-  });
+  }
+  const kind = tapSoundTurn++ % 5;
+  if (kind === 0) {
+    // soft sparkle ghanti, upar jaati dhun
+    [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(f, now + i * 0.09, 0.07, 0.85));
+  } else if (kind === 1) {
+    // wind chime, halki hawa jaisi
+    [1568, 2093, 1760, 2637, 2093].forEach((f, i) => bell(f, now + i * 0.07 + Math.random() * 0.03, 0.045, 1.1));
+  } else if (kind === 2) {
+    // meethi marimba jaisi dhun
+    [523.25, 659.25, 783.99].forEach((f, i) => bell(f, now + i * 0.11, 0.09, 0.5, 'triangle'));
+  } else if (kind === 3) {
+    // harp jaisi sargam
+    [783.99, 987.77, 1174.66, 1567.98, 1975.53].forEach((f, i) => bell(f, now + i * 0.06, 0.05, 0.9));
+  } else {
+    // do meethi ghantiyan, sawaal-jawaab
+    bell(1318.5, now, 0.07, 0.8);
+    bell(1760, now + 0.16, 0.06, 0.95);
+  }
 }
 function spawnTapSparkles(x, y) {
   for (let i = 0; i < 12; i++) {
