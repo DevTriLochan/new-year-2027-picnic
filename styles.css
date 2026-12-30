@@ -1949,9 +1949,12 @@ button {
 .people-hero figcaption small { color: rgba(247, 232, 255, 0.85); font-size: 0.8rem; }
 .people-grid {
   margin-top: 14px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  columns: 2;
+  column-gap: 10px;
+}
+.people-grid .person-card {
+  break-inside: avoid;
+  margin-bottom: 10px;
 }
 .person-card {
   position: relative;
@@ -1964,9 +1967,7 @@ button {
 .person-card--wide { grid-column: 1 / -1; }
 .person-card img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 14%;
+  height: auto;
   display: block;
 }
 .person-card--feature img {
