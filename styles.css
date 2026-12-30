@@ -2090,8 +2090,8 @@ button {
 .person-card { position: relative; }
 .role-tag {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  bottom: 56px;
+  right: 8px;
   z-index: 3;
   padding: 4px 10px;
   border-radius: 999px;
