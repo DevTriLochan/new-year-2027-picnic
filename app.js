@@ -1334,7 +1334,9 @@ document.getElementById('celebrate-btn')?.addEventListener('click', () => {
 const SHARE_TEXT =
   '✨ नव वर्ष 2027 • पिकनिक एवं पार्टी आमंत्रण ✨\n' +
   '🎉 नया साल, नई खुशियाँ और अपनों का साथ!\n' +
-  `📍 स्थान: ${VENUE_NAME}\n\n` +
+  `📍 स्थान: ${VENUE_NAME}\n` +
+  '📅 तारीख: शुक्रवार, 1 जनवरी 2027\n' +
+  '🗺️ Map: https://maps.app.goo.gl/fYbjpvDkTMbusFRw7?g_st=ac\n\n' +
   'लज़ीज़ दावत: Dumdaar Chicken Biryani, Chicken Chilli, Chicken Momos, Seekh Kabab, Veg Biryani & Veg Momos!\n' +
   '🎶 भरपूर मौज-मस्ती, संगीत और यादगार पल!\n' +
   'UPI सहयोग (₹300 / ₹400 / ₹500): triboi@ibl (TRILOCHAN CHOUDHARY)\n' +
