@@ -936,7 +936,7 @@ function initGSAP() {
   });
 
   gsap.from('#menu .dish-item', {
-    x: -22,
+    y: 18,
     opacity: 0,
     stagger: 0.085,
     duration: 0.58,

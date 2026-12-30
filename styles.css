@@ -738,11 +738,18 @@ button {
 
 .dish-list {
   list-style: none;
-  margin: 0;
+  width: 100%;
+  margin: 0 auto;
   padding: 0;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 10px;
+}
+.dish-list .dish-item {
+  width: 100%;
+  margin-inline: auto;
+  transform: none;
 }
 
 .dish-item {
