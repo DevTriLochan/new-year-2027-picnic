@@ -1964,9 +1964,9 @@ button {
 .person-card--wide { grid-column: 1 / -1; }
 .person-card img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 18%;
   display: block;
 }
 .person-card--wide img { aspect-ratio: 16 / 10; object-position: center 30%; }
