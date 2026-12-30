@@ -178,36 +178,29 @@ function playTapSparkle() {
   if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
   const now = audioCtx.currentTime;
   const master = audioCtx.createGain();
-  master.gain.value = 0.9;
-  master.connect(audioCtx.destination);
-  // sparkle arpeggio
-  [1318.5, 1568, 2093, 2637].forEach((freq, i) => {
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = 'sine';
-    o.frequency.value = freq * (0.98 + Math.random() * 0.04);
-    const t = now + i * 0.055;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.12, t + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
-    o.connect(g); g.connect(master);
-    o.start(t); o.stop(t + 0.4);
+  master.gain.value = 0.55;
+  const lp = audioCtx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 5200;
+  master.connect(lp); lp.connect(audioCtx.destination);
+  // soft halki sparkle ghanti-dhun
+  const base = [1046.5, 1318.5, 1568, 2093];
+  const notes = base.slice(0, 3 + Math.floor(Math.random() * 2));
+  notes.forEach((freq, i) => {
+    const t = now + i * 0.09;
+    [1, 2].forEach((mult, j) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = freq * mult;
+      const peak = j === 0 ? 0.07 : 0.018;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + 0.9);
+    });
   });
-  // firecracker pops
-  for (let i = 0; i < 7; i++) {
-    const t = now + 0.03 + Math.random() * 0.38;
-    const src = audioCtx.createBufferSource();
-    src.buffer = noiseBuffer(0.06);
-    const f = audioCtx.createBiquadFilter();
-    f.type = 'bandpass';
-    f.frequency.value = 1600 + Math.random() * 3000;
-    f.Q.value = 1.6;
-    const g = audioCtx.createGain();
-    g.gain.setValueAtTime(0.16 + Math.random() * 0.14, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-    src.connect(f); f.connect(g); g.connect(master);
-    src.start(t); src.stop(t + 0.07);
-  }
 }
 function spawnTapSparkles(x, y) {
   for (let i = 0; i < 12; i++) {
