@@ -2086,3 +2086,19 @@ button {
 .amount-plus-btn:active { transform: scale(0.94); background: rgba(245, 196, 94, 0.28); }
 .amount-plus-btn__plus { font-size: 1.25rem; font-weight: 800; line-height: 1; }
 .amount-plus-btn__val { font-size: 0.78rem; font-weight: 700; }
+
+.person-card { position: relative; }
+.role-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #3b0a20;
+  background: linear-gradient(135deg, #ffe796, #f0b23d);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
