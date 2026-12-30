@@ -784,6 +784,26 @@ function initGSAP() {
     },
   });
 
+  // Section 3.5: Hamare Log Photo Cards Reveal
+  gsap.from('#people .people-card', {
+    y: 44,
+    opacity: 0,
+    scale: 0.96,
+    duration: 0.85,
+    ease: 'power3.out',
+    scrollTrigger: { trigger: '#people', start: 'top 84%', once: true },
+  });
+
+  gsap.from('#people .person-card, #people .people-hero', {
+    y: 22,
+    opacity: 0,
+    scale: 0.94,
+    stagger: 0.1,
+    duration: 0.6,
+    ease: 'back.out(1.25)',
+    scrollTrigger: { trigger: '#people .people-grid', start: 'top 88%', once: true },
+  });
+
   // Section 3: Picnic Menu Card + Dish Stagger
   gsap.from('#menu .menu-card', {
     y: 46,
