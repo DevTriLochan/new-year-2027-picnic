@@ -1255,6 +1255,23 @@ function updateSelectedAmount(amount) {
   if (confirmPaidLabel) confirmPaidLabel.textContent = `मैंने ₹${selectedAmount} सहयोग कर दिया! 🙏`;
 }
 
+
+const amountPlusBtn = document.getElementById('amt-plus-btn');
+const amt500Chip = document.getElementById('amt-500');
+if (amountPlusBtn) {
+  amountPlusBtn.addEventListener('click', () => {
+    const next = Math.min(selectedAmount + 100, 10000);
+    if (amt500Chip) {
+      amt500Chip.dataset.amount = String(next);
+      const val = amt500Chip.querySelector('.amount-chip__val');
+      if (val) val.textContent = '₹' + next;
+    }
+    updateSelectedAmount(next);
+    playSparkleChime(880);
+    showToast('राशि बढ़कर ₹' + next + ' हो गई ✨');
+  });
+}
+
 function showConfirmedBadge(amount) {
   if (!paidBadge || !paidBadgeText) return;
   paidBadgeText.textContent = `🙏 धन्यवाद! ₹${amount} के सहयोग के लिए दिल से शुक्रिया`;
