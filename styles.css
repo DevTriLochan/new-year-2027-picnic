@@ -2134,3 +2134,6 @@ button {
   background: linear-gradient(135deg, #ffe796, #f0b23d); white-space: nowrap;
 }
 .thanks-card__sub { margin: 14px 0 0; color: rgba(255, 228, 238, 0.88); font-size: 0.88rem; }
+
+.thanks-card--wide { padding: 28px 22px 24px; }
+.thanks-card__text { margin: 8px 0 0; color: rgba(255, 243, 218, 0.95); font-size: 1rem; line-height: 1.6; }

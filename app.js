@@ -1034,42 +1034,16 @@ function initGSAP() {
     },
   });
 
-  // Section 4: QR Card 3D Lift & Glow Arrival
-  gsap.from('.pay-intro', {
-    y: 26,
+  // Section 4: Dhanyavaad Card Arrival
+  gsap.from('#dhanyavaad .thanks-card', {
+    y: 40,
     opacity: 0,
-    duration: 0.68,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '#sahyog',
-      start: 'top 84%',
-      once: true,
-    },
-  });
-
-  gsap.from('#qr-tilt-card', {
-    y: 52,
-    opacity: 0,
-    rotateX: 12,
-    scale: 0.91,
-    transformPerspective: 1000,
-    duration: 0.92,
+    scale: 0.95,
+    duration: 0.85,
     ease: 'back.out(1.2)',
     scrollTrigger: {
-      trigger: '#qr-tilt-card',
+      trigger: '#dhanyavaad',
       start: 'top 86%',
-      once: true,
-    },
-  });
-
-  gsap.from('.sahyog-bottom-banner', {
-    y: 22,
-    opacity: 0,
-    duration: 0.62,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.sahyog-bottom-banner',
-      start: 'top 92%',
       once: true,
     },
   });
